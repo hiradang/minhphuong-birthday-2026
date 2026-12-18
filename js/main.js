@@ -918,7 +918,7 @@
         <div class="gift-info">
           <h3>${escapeHtml(g.name)}</h3>
           <p>${escapeHtml(g.description || "")}</p>
-          ${g.link ? `<a class="gift-link" href="${escapeHtml(g.link)}" target="_blank" rel="noopener">Xem chi tiết ↗</a>` : ""}
+          ${g.link ? `<a class="gift-link" href="${escapeHtml(g.link)}" target="_blank" rel="noopener">Xem trên Shopee ↗</a>` : ""}
         </div>
         <button class="btn ${chosen && chosen.id === g.id ? "btn-ghost" : "btn-primary"} btn-block" type="button" ${chosen ? "disabled" : ""}>
           ${chosen && chosen.id === g.id ? "✓ Đã chọn" : "Chọn món này"}
@@ -1050,7 +1050,7 @@
         <div><dt>Mã quà</dt><dd>${escapeHtml(id || "—")}</dd></div>
         <div><dt>Ngày</dt><dd>${new Date().toLocaleDateString("vi-VN")}</dd></div>
       </dl>
-      ${g && g.link ? `<a class="btn btn-primary btn-block" href="${escapeHtml(g.link)}" target="_blank" rel="noopener">Xem sản phẩm ↗</a>` : ""}
+      ${g && g.link ? `<a class="btn btn-primary btn-block" href="${escapeHtml(g.link)}" target="_blank" rel="noopener">Mở trên Shopee ↗</a>` : ""}
       ${!g ? `<p class="tip">Không khớp quà nào trong file cấu hình, đang hiện tên lấy từ link.</p>` : ""}
     `;
     Confetti.burst({ count: 100 });
@@ -1063,10 +1063,13 @@
     store.remove(STORE_KEY);
     store.remove(GIFT_KEY);
   }
+  const DEV_SCREENS = ["intro", "story", "c1", "end1", "c2", "end2", "c3", "final", "gifts"];
+  // ?dev=gifts (hoặc final, c2…) để mở thẳng màn đó
+  const devStart = DEV_SCREENS.includes(params.get("dev")) ? params.get("dev") : null;
   if (params.has("dev")) {
     const panel = $("#dev-panel");
     panel.hidden = false;
-    ["intro", "story", "c1", "end1", "c2", "end2", "c3", "final", "gifts"].forEach((s) => {
+    DEV_SCREENS.forEach((s) => {
       const b = document.createElement("button");
       b.textContent = s;
       b.addEventListener("click", () => {
@@ -1081,5 +1084,5 @@
    * KHỞI ĐỘNG
    * ---------------------------------------------------------------- */
   if (params.has(C.GIFT_PARAM) || params.has(C.GIFT_NAME_PARAM)) show("claim");
-  else show("intro");
+  else show(devStart || "intro");
 })();

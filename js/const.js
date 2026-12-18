@@ -5,9 +5,9 @@
 
 const CONFIG = {
   // TODO: đổi thành tên thật
-  RECIPIENT_NAME: "Bé Mây",
+  RECIPIENT_NAME: "Minh Phương",
   // Người gửi (hiện ở cuối thư và ở trang nhận quà)
-  SENDER_NAME: "Người bí ẩn",
+  SENDER_NAME: "Người chị bí ẩn",
 
   // Ngày sinh (YYYY-MM-DD)
   BIRTHDAY: "2007-12-18",
@@ -15,7 +15,7 @@ const CONFIG = {
   // Nhịp tim trung bình dùng để ước tính số nhịp đã đập
   AVG_BPM: 80,
 
-  // Tên tham số trên link nhận quà, ví dụ: ?gift=tai-nghe&name=Tai%20nghe
+  // Tên tham số trên link nhận quà, ví dụ: ?gift=tai-nghe-earpods&name=Tai%20nghe%20EarPods
   GIFT_PARAM: "gift",
   GIFT_NAME_PARAM: "name",
 
@@ -28,36 +28,36 @@ const CONFIG = {
    * ----------------------------------------------------- */
   GIFTS: [
     {
-      id: "qua-1",
-      name: "Ống nghe xịn sò",
-      description: "Để nghe rõ từng tiếng tim — kể cả tiếng tim của chính mình.",
-      emoji: "🩺",
+      id: "giay-onitsuka",
+      name: "Giày Onitsuka Tiger",
+      description: "Chạy từ giảng đường qua bệnh viện cho kịp giờ, mà vẫn phải xinh.",
+      emoji: "👟",
       image: "",
-      link: "",
+      link: "https://vn.shp.ee/uJDrH9GV",
     },
     {
-      id: "qua-2",
-      name: "Atlas giải phẫu",
-      description: "Thêm một người bạn đồng hành cho những đêm ôn thi.",
-      emoji: "📚",
+      id: "lac-bac",
+      name: "Lắc tay bạc",
+      description: "Lấp lánh ở cổ tay, ngay chỗ bắt mạch quay.",
+      emoji: "💍",
       image: "",
-      link: "",
+      link: "https://vn.shp.ee/HBDPASh5",
     },
     {
-      id: "qua-3",
-      name: "Tai nghe chống ồn",
+      id: "tai-nghe-earpods",
+      name: "Tai nghe EarPods",
       description: "Tắt cả thế giới, chỉ còn bạn và bài vở (hoặc nhạc).",
       emoji: "🎧",
       image: "",
-      link: "",
+      link: "https://vn.shp.ee/hux2JeeK",
     },
     {
-      id: "qua-4",
-      name: "Một ngày đi chơi bao trọn",
-      description: "Không sách, không slide, chỉ có ăn và chơi.",
-      emoji: "🎡",
+      id: "dep-birkenstock",
+      name: "Dép Birkenstock",
+      description: "Cho đôi chân được nghỉ ngơi sau những ngày đứng lâm sàng.",
+      emoji: "🩴",
       image: "",
-      link: "",
+      link: "https://vn.shp.ee/8UujroHx",
     },
   ],
 
