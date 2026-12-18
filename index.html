@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Một bưu kiện đặc biệt 🎁</title>
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="Có một bưu kiện đang chờ bạn mở." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <div class="stage-chip" id="stage-chip" hidden></div>
+
+  <main id="app">
+    <!-- ============ INTRO ============ -->
+    <section class="screen" id="screen-intro">
+      <div class="intro">
+        <div class="envelope" aria-hidden="true">
+          <div class="envelope-flap"></div>
+          <div class="envelope-seal">❤</div>
+        </div>
+        <p class="eyebrow" data-fill>Bưu kiện đặc biệt · {date}</p>
+        <h1 class="display" data-fill>Gửi {name}</h1>
+        <p class="lead">Có một thứ được chuẩn bị riêng cho bạn.<br />Mở ra xem nhé?</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="intro-open">Mở ra</button>
+        </div>
+        <button class="btn btn-link" id="intro-resume" hidden>Chơi tiếp chỗ đang dở →</button>
+      </div>
+    </section>
+
+    <!-- ============ STORY ============ -->
+    <section class="screen" id="screen-story">
+      <article class="card story-card" id="story-card">
+        <div class="glyph" id="story-glyph"></div>
+        <h2 class="story-title" id="story-title"></h2>
+        <div class="story-body" id="story-body"></div>
+      </article>
+      <div class="story-nav">
+        <button class="btn btn-ghost" id="story-prev" aria-label="Quay lại">←</button>
+        <div class="dots" id="story-dots"></div>
+        <button class="btn btn-primary" id="story-next">Tiếp</button>
+      </div>
+    </section>
+
+    <!-- ============ CHALLENGE 1: CAPTCHA ============ -->
+    <section class="screen" id="screen-c1">
+      <div class="card">
+        <p class="eyebrow">Bước xác minh</p>
+        <h2>Chứng minh bạn không phải robot</h2>
+        <p class="sub">Quà chỉ giao cho người thật. Robot thì không nhận nha.</p>
+
+        <div class="c1-step" data-step="a">
+          <div class="robot-arena" id="robot-arena">
+            <button class="robot-check" id="robot-check" type="button">
+              <span class="robot-box" id="robot-box"></span>
+              <span>Tôi không phải là robot</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="c1-step" data-step="b" hidden>
+          <p class="step-label">Nhập các ký tự bạn thấy <small>(không phân biệt hoa thường)</small></p>
+          <div class="captcha-box">
+            <canvas id="captcha-canvas"></canvas>
+            <button class="icon-btn" id="captcha-refresh" type="button" title="Đổi captcha" aria-label="Đổi captcha">↻</button>
+          </div>
+          <form class="captcha-form" id="captcha-form" autocomplete="off">
+            <input id="captcha-input" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="Nhập vào đây" aria-label="Captcha" />
+            <button class="btn btn-primary" type="submit">Xác nhận</button>
+          </form>
+        </div>
+
+        <div class="c1-step" data-step="c" hidden>
+          <p class="step-label">Chọn <b>tất cả</b> ô có <b>TIM</b><br /><small>(cơ quan thật nha, không phải icon thả tim)</small></p>
+          <div class="tile-grid" id="tile-grid"></div>
+          <button class="btn btn-primary btn-block" id="tile-verify" type="button">Xác minh</button>
+        </div>
+
+        <p class="quip" id="c1-quip" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ============ FAKE ENDING 1 ============ -->
+    <section class="screen" id="screen-end1">
+      <div class="card celebrate">
+        <div class="big-emoji">🎂</div>
+        <p class="eyebrow">Happy Birthday</p>
+        <h1 class="display script" data-fill>{name}</h1>
+        <div class="wish" data-wish="afterCaptcha"></div>
+        <div class="the-end" id="end1-theend">
+          <span>— HẾT —</span>
+          <small>Cảm ơn đã theo dõi 🎬</small>
+        </div>
+        <button class="btn btn-primary" id="end1-btn">Ủa… quà đâu?</button>
+        <p class="quip" id="end1-quip" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ============ CHALLENGE 2: NONOGRAM ============ -->
+    <section class="screen" id="screen-c2">
+      <div class="card wide">
+        <p class="eyebrow">Thử thách logic</p>
+        <h2>Nonogram</h2>
+        <p class="sub">Tô các ô theo số ở đầu mỗi hàng và cột. Mỗi số là độ dài một đoạn ô liền nhau, xếp đúng thứ tự, giữa các đoạn có ít nhất 1 ô trống.</p>
+
+        <div class="nono-toolbar">
+          <div class="seg" role="group" aria-label="Chế độ">
+            <button class="seg-btn active" data-mode="fill" type="button">■ Tô</button>
+            <button class="seg-btn" data-mode="cross" type="button">✕ Đánh dấu</button>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="nono-hint" type="button">💡 Gợi ý</button>
+          <button class="btn btn-ghost btn-sm" id="nono-reset" type="button">↺ Làm lại</button>
+        </div>
+
+        <div class="nono-wrap"><div class="nono" id="nono"></div></div>
+        <p class="tip">Mẹo: kéo để tô nhiều ô. Trên máy tính, chuột phải để đánh dấu ✕.</p>
+        <p class="quip" id="nono-quip" aria-live="polite"></p>
+        <button class="btn btn-primary btn-block" id="nono-next" hidden>Tiếp tục</button>
+      </div>
+    </section>
+
+    <!-- ============ FAKE ENDING 2 ============ -->
+    <section class="screen" id="screen-end2">
+      <div class="card celebrate">
+        <p class="eyebrow">Chúc mừng sinh nhật lần nữa</p>
+        <div class="wish" data-wish="afterNonogram"></div>
+        <button class="giftbox" id="giftbox" type="button" aria-label="Mở hộp quà">🎁</button>
+        <p class="giftbox-label" id="giftbox-label">Bấm vào hộp quà để mở</p>
+        <div class="loading" id="end2-loading" hidden>
+          <div class="loading-bar"><div class="loading-fill" id="end2-fill"></div></div>
+          <p class="loading-text" id="end2-loading-text">Đang chuẩn bị quà… 0%</p>
+        </div>
+        <button class="btn btn-primary" id="end2-btn" hidden>Thi thì thi! 😤</button>
+      </div>
+    </section>
+
+    <!-- ============ CHALLENGE 3: MATCHING ============ -->
+    <section class="screen" id="screen-c3">
+      <div class="card wide">
+        <p class="eyebrow" id="match-eyebrow">Kỳ thi thuật ngữ y khoa</p>
+        <h2 id="match-title">Nối thuật ngữ</h2>
+        <p class="sub" id="match-sub"></p>
+        <div class="match-stats">
+          <span>Đã nối: <b id="match-done">0</b>/<b id="match-total">0</b></span>
+          <span>Sai: <b id="match-wrong">0</b></span>
+        </div>
+        <div class="match" id="match">
+          <svg class="match-lines" id="match-lines" aria-hidden="true"></svg>
+          <div class="match-col" id="match-left"></div>
+          <div class="match-col" id="match-right"></div>
+        </div>
+        <p class="quip" id="match-quip" aria-live="polite"></p>
+        <button class="btn btn-primary btn-block" id="match-next" hidden>Tiếp</button>
+      </div>
+    </section>
+
+    <!-- ============ FINAL WISH ============ -->
+    <section class="screen" id="screen-final">
+      <div class="card letter">
+        <div class="big-emoji">💌</div>
+        <p class="eyebrow">Lời chúc thật sự</p>
+        <h1 class="display script" data-fill>Happy Birthday, {name}</h1>
+        <div class="wish wish-letter" data-wish="final"></div>
+        <p class="signature" data-fill>— {sender}</p>
+        <button class="btn btn-primary btn-block" id="final-btn">Mở quà thật 🎁</button>
+      </div>
+    </section>
+
+    <!-- ============ GIFTS ============ -->
+    <section class="screen" id="screen-gifts">
+      <div class="gifts-head">
+        <p class="eyebrow">Phần thưởng</p>
+        <h2>Chọn 1 món quà</h2>
+        <p class="sub">Chỉ được chọn <b>một</b> thôi nha. Chọn xong sẽ có link để gửi lại.</p>
+      </div>
+
+      <div class="card chosen" id="chosen-panel" hidden>
+        <p class="eyebrow">Bạn đã chọn</p>
+        <div class="chosen-gift" id="chosen-gift"></div>
+        <p class="sub" data-fill>Gửi link này cho {sender} để nhận quà nhé:</p>
+        <div class="share-row">
+          <input id="share-link" type="text" readonly aria-label="Link nhận quà" />
+          <button class="btn btn-primary" id="copy-link" type="button">Sao chép</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ghost btn-sm" id="share-link-btn" type="button" hidden>Chia sẻ…</button>
+          <button class="btn btn-link btn-sm" id="change-gift" type="button">Đổi ý?</button>
+        </div>
+      </div>
+
+      <div class="gift-grid" id="gift-grid"></div>
+
+      <button class="btn btn-link replay" id="replay" type="button">↺ Xem lại từ đầu</button>
+    </section>
+
+    <!-- ============ CLAIM (người gửi mở link) ============ -->
+    <section class="screen" id="screen-claim">
+      <div class="card ticket">
+        <div class="ticket-head">
+          <span>PHIẾU NHẬN QUÀ</span>
+          <span>🎟️</span>
+        </div>
+        <div class="ticket-body" id="claim-body"></div>
+        <div class="ticket-foot">
+          <a class="btn btn-ghost btn-sm" id="claim-home" href="./">Về trang chính</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal xác nhận chọn quà -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-emoji" id="modal-emoji"></div>
+      <h3 id="modal-title"></h3>
+      <p id="modal-text"></p>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="modal-cancel" type="button">Để nghĩ lại</button>
+        <button class="btn btn-primary" id="modal-ok" type="button">Chốt!</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="dev-panel" id="dev-panel" hidden></div>
+
+  <script src="js/const.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
